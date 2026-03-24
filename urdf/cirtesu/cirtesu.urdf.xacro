@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot name="cirtesu" xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- Define a material with a texture -->
+  <material name="cirtesu_material">
+    <texture filename="$(find bluerov_description)/resources/tank_tex.png"/>
+  </material>
+  <material name="poster_material">
+    <texture filename="$(find bluerov_description)/resources/poster_pool_small_tex.png"/>
+  </material>
+
+  <!-- Define the base link with visual and collision elements -->
+  <link name="cirtesu_tank">
+    <!-- Visual element using vis.obj and the defined material -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://bluerov_description/resources/cirtesu.dae" scale="1 1 1"/>
+      </geometry>
+      <material name="poster_material"/>
+    </visual>
+  </link>
+  
+</robot>
+

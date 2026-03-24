@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="bluerov2_heavy_urdf" params="use_sim">
+
+    <link name="bluerov2/base_link">
+      <inertial>
+        <origin rpy="3.1416 0 0" xyz="0.0 0.0 0.0" />
+        <mass value="13.0" />
+        <inertia ixx="0.26" ixy="0" ixz="0" iyy="0.23" iyz="0" izz="0.37" />
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="file://$(find bluerov_description)/urdf/bluerov/meshes/bluerov2_heavy/bluerov2_centrado.dae" scale="0.025 0.025 0.025" />
+        </geometry>
+        <origin rpy="3.1416 0 0" xyz="0 0 0" />
+      </visual>
+      <collision name="base_link_collision">
+        <geometry>
+          <box size="0.457 0.575 0.05" />
+        </geometry>
+        <origin rpy="3.1416 0 0" xyz="0 0 0.06" />
+      </collision>
+    </link>
+
+    <xacro:include filename="$(find bluerov_description)/urdf/description/camera/urdf.xacro" />
+    <xacro:camera_urdf prefix="" parent="bluerov2/base_link">
+      <origin rpy="0 0 -1.57" xyz="0.18 0.0 -0.06" />
+    </xacro:camera_urdf>
+
+    <!-- ====== BASE GRIPPER ====== -->
+    <joint name="bluerov2/gripper_base" type="fixed">
+      <origin rpy="0 0 0.0" xyz="0.0 0.0 0.165163" /> 
+      <parent link="bluerov2/base_link" />
+      <child link="bluerov2/gripper_base" />
+    </joint>
+
+    <link name="bluerov2/gripper_base">
+      <visual>
+        <origin xyz="0 0 0.0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find bluerov_description)/urdf/bluerov/meshes/bluerov2_heavy/gripper_base.obj" scale="1 1 1" />
+        </geometry>
+      </visual>
+    </link>
+
+    <!-- ====== PINZA INFERIOR ====== -->
+    <joint name="bluerov2/gripper/joint1" type="revolute">
+      <origin rpy="0 0 0" xyz="0.219086 0.005097 0.14418" /> 
+      <parent link="bluerov2/base_link" />
+      <child link="bluerov2/gripper/joint1" />
+      <axis xyz="0 -1 0" /> 
+      <limit lower="-0.5" upper="0.5" effort="1.0" velocity="1.0" />
+    </joint>
+
+    <link name="bluerov2/gripper/joint1">
+      <visual>
+        <origin xyz="0.005 0 0.0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find bluerov_description)/urdf/bluerov/meshes/bluerov2_heavy/gripper_pinza_inferior.obj" scale="1 1 1" />
+        </geometry>
+      </visual>
+    </link>
+
+    <!-- ====== PINZA SUPERIOR ====== -->
+    <joint name="bluerov2/gripper/joint2" type="revolute">
+      <origin rpy="0 0 0" xyz="0.220048 0.006367 0.18381" /> 
+      <parent link="bluerov2/base_link" />
+      <child link="bluerov2/gripper/joint2" />
+      <axis xyz="0 1 0" />
+      <limit lower="-0.5" upper="0.5" effort="1.0" velocity="1.0" />
+    </joint>
+
+    <link name="bluerov2/gripper/joint2">
+      <visual>
+        <origin xyz="0 0 0.005" rpy="0 0.1 0"/>
+        <geometry>
+          <mesh filename="file://$(find bluerov_description)/urdf/bluerov/meshes/bluerov2_heavy/gripper_pinza_superior.obj" scale="1 1 1" />
+        </geometry>
+      </visual>
+    </link>
+
+  </xacro:macro>
+</robot>
