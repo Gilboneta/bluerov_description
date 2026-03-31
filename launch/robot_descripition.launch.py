@@ -4,21 +4,17 @@ from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
-
+    package_share = FindPackageShare("bluerov_description")
     rviz_config_file = PathJoinSubstitution([
-        EnvironmentVariable("HOME"),
-        "cirtesu_stonefish", "src", "bluerov_description", "config", "bluerov.rviz"
+        package_share, "config", "bluerov.rviz",
     ])
 
     urdf_file_fish = PathJoinSubstitution([
-        EnvironmentVariable("HOME"),
-        "cirtesu_stonefish", "src",
-        "bluerov_description", "urdf", "bluerov", "config.xacro"
+        package_share, "urdf", "bluerov", "config.xacro",
     ])
 
     description_file_cirtesu = PathJoinSubstitution([
-        FindPackageShare("bluerov_description"),
-        "urdf","cirtesu","cirtesu.urdf.xacro"
+        package_share, "urdf", "cirtesu", "cirtesu.urdf.xacro",
     ])
 
     robot_description_cirtesu = Command(["xacro ", description_file_cirtesu])
